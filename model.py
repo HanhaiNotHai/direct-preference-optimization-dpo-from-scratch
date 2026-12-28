@@ -31,8 +31,11 @@ def gather_token_logprobs(log_probs: NDArray, token_ids: NDArray):
     B, T = token_ids.shape
     return log_probs[np.arange(B)[:, None], np.arange(T)[None, :], token_ids]
 
-# Step 4 - masked_sequence_logprob (not yet solved)
-# TODO: implement
+# Step 4 - masked_sequence_logprob
+def masked_sequence_logprob(token_logprobs: NDArray, mask: NDArray):
+    '''Sum per-token log-probabilities under a binary mask to obtain a single sequence log-probability per example.'''
+
+    return np.sum(token_logprobs * mask, axis=-1)
 
 # Step 5 - init_policy_params (not yet solved)
 # TODO: implement
